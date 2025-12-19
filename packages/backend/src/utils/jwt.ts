@@ -6,6 +6,7 @@ const JWT_EXPIRES_IN = '7d';
 export interface JwtPayload {
   userId: number;
   email: string;
+  isAdmin: boolean;
 }
 
 export const generateToken = (payload: JwtPayload): string => {

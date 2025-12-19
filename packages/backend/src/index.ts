@@ -5,6 +5,7 @@ import authRoutes from './routes/auth.js';
 import boardRoutes from './routes/boards.js';
 import ticketRoutes from './routes/tickets.js';
 import csvRoutes from './routes/csv.js';
+import testRoutes from './routes/tests.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 // Load environment variables
@@ -23,6 +24,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/boards', boardRoutes);
 app.use('/api/tickets', ticketRoutes);
 app.use('/api/csv', csvRoutes);
+app.use('/api/tests', testRoutes);
 
 // Health check
 app.get('/health', (req, res) => {

@@ -39,6 +39,7 @@ export const signup = async (data: SignupData) => {
   const token = generateToken({
     userId: newUser.id,
     email: newUser.email,
+    isAdmin: newUser.isAdmin,
   });
 
   return {
@@ -46,6 +47,7 @@ export const signup = async (data: SignupData) => {
       id: newUser.id,
       email: newUser.email,
       username: newUser.username,
+      isAdmin: newUser.isAdmin,
     },
     token,
   };
@@ -70,6 +72,7 @@ export const login = async (data: LoginData) => {
   const token = generateToken({
     userId: user.id,
     email: user.email,
+    isAdmin: user.isAdmin,
   });
 
   return {
@@ -77,6 +80,7 @@ export const login = async (data: LoginData) => {
       id: user.id,
       email: user.email,
       username: user.username,
+      isAdmin: user.isAdmin,
     },
     token,
   };
@@ -87,6 +91,7 @@ export const getUserById = async (userId: number) => {
     id: users.id,
     email: users.email,
     username: users.username,
+    isAdmin: users.isAdmin,
     createdAt: users.createdAt,
   }).from(users).where(eq(users.id, userId));
 
