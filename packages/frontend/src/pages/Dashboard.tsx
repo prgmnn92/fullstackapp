@@ -87,6 +87,9 @@ export default function Dashboard() {
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-2xl font-bold">My Boards</h2>
           <div className="flex gap-2">
+            <Button variant="outline" onClick={() => navigate('/tests')}>
+              📝 My Tests
+            </Button>
             <Button variant="outline" onClick={() => navigate('/csv')}>
               📊 CSV Analyzer
             </Button>

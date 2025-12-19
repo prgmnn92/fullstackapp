@@ -6,6 +6,9 @@ import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import BoardView from './pages/BoardView';
 import CSVAnalyzer from './pages/CSVAnalyzer';
+import TestListPage from './pages/TestListPage';
+import TestTakingPage from './pages/TestTakingPage';
+import TestResultsPage from './pages/TestResultsPage';
 
 // Protected Route Component
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -47,6 +50,21 @@ function App() {
         <Route path="/csv" element={
           <ProtectedRoute>
             <CSVAnalyzer />
+          </ProtectedRoute>
+        } />
+        <Route path="/tests" element={
+          <ProtectedRoute>
+            <TestListPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/tests/:testId/take" element={
+          <ProtectedRoute>
+            <TestTakingPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/tests/:testId/results/:attemptId" element={
+          <ProtectedRoute>
+            <TestResultsPage />
           </ProtectedRoute>
         } />
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
