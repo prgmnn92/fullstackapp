@@ -115,7 +115,7 @@ export default function QuestionForm({
             <div className="flex items-center justify-between">
               <Label>Answer Options</Label>
               {options.length < 6 && (
-                <Button type="button" variant="outline" size="sm" onClick={addOption}>
+                <Button type="button" variant="outline" onClick={addOption}>
                   + Add Option
                 </Button>
               )}
@@ -151,7 +151,6 @@ export default function QuestionForm({
                   <Button
                     type="button"
                     variant="outline"
-                    size="sm"
                     onClick={() => removeOption(index)}
                     className="px-3"
                   >

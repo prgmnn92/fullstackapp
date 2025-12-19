@@ -9,6 +9,9 @@ import CSVAnalyzer from './pages/CSVAnalyzer';
 import TestListPage from './pages/TestListPage';
 import TestTakingPage from './pages/TestTakingPage';
 import TestResultsPage from './pages/TestResultsPage';
+import TestCreatePage from './pages/TestCreatePage';
+import TestEditPage from './pages/TestEditPage';
+import TestAssignPage from './pages/TestAssignPage';
 
 // Protected Route Component
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -55,6 +58,21 @@ function App() {
         <Route path="/tests" element={
           <ProtectedRoute>
             <TestListPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/tests/create" element={
+          <ProtectedRoute>
+            <TestCreatePage />
+          </ProtectedRoute>
+        } />
+        <Route path="/tests/:testId/edit" element={
+          <ProtectedRoute>
+            <TestEditPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/tests/:testId/assign" element={
+          <ProtectedRoute>
+            <TestAssignPage />
           </ProtectedRoute>
         } />
         <Route path="/tests/:testId/take" element={

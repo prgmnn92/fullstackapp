@@ -36,7 +36,7 @@ export const updateTicket = async (
   userId: number,
   data: {
     title?: string;
-    description?: string;
+    description?: string | null;
     priority?: string;
   }
 ) => {
