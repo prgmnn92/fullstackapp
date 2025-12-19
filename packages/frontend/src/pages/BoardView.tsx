@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { DndContext, DragEndEvent, DragOverlay, DragStartEvent, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
-import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import api from '../lib/api';
 import { Button } from '../components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import TicketCard from '../components/tickets/TicketCard';
 import TicketForm from '../components/tickets/TicketForm';
+import TicketDetailDialog from '../components/tickets/TicketDetailDialog';
+import DroppableColumn from '../components/tickets/DroppableColumn';
 
 interface User {
   id: number;
@@ -42,6 +42,7 @@ export default function BoardView() {
   const [isLoading, setIsLoading] = useState(true);
   const [showTicketForm, setShowTicketForm] = useState(false);
   const [activeTicket, setActiveTicket] = useState<Ticket | null>(null);
+  const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -123,37 +124,27 @@ export default function BoardView() {
         <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
           <div className="grid grid-cols-3 gap-6">
             {(['todo', 'in_progress', 'done'] as const).map((status) => (
-              <SortableContext
+              <DroppableColumn
                 key={status}
                 id={status}
+                title={
+                  status === 'todo' ? '📋 To Do' :
+                  status === 'in_progress' ? '🔄 In Progress' :
+                  '✅ Done'
+                }
+                count={getTicketsByStatus(status).length}
                 items={getTicketsByStatus(status).map(t => t.id)}
-                strategy={verticalListSortingStrategy}
               >
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center justify-between">
-                      <span>
-                        {status === 'todo' && '📋 To Do'}
-                        {status === 'in_progress' && '🔄 In Progress'}
-                        {status === 'done' && '✅ Done'}
-                      </span>
-                      <span className="text-sm font-normal text-muted-foreground">
-                        {getTicketsByStatus(status).length}
-                      </span>
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    {getTicketsByStatus(status).map((ticket) => (
-                      <TicketCard
-                        key={ticket.id}
-                        ticket={ticket}
-                        onUpdate={loadBoard}
-                        members={board.members}
-                      />
-                    ))}
-                  </CardContent>
-                </Card>
-              </SortableContext>
+                {getTicketsByStatus(status).map((ticket) => (
+                  <TicketCard
+                    key={ticket.id}
+                    ticket={ticket}
+                    onUpdate={loadBoard}
+                    onClick={() => setSelectedTicket(ticket)}
+                    members={board.members}
+                  />
+                ))}
+              </DroppableColumn>
             ))}
           </div>
           <DragOverlay>
@@ -173,6 +164,18 @@ export default function BoardView() {
           onSuccess={() => {
             setShowTicketForm(false);
             loadBoard();
+          }}
+        />
+      )}
+
+      {selectedTicket && (
+        <TicketDetailDialog
+          ticket={selectedTicket}
+          members={board.members}
+          onClose={() => setSelectedTicket(null)}
+          onUpdate={() => {
+            loadBoard();
+            setSelectedTicket(null);
           }}
         />
       )}

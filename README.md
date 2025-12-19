@@ -34,21 +34,48 @@ fullstackapp/
 
 ## Setup
 
+### Quick Start (Recommended)
+
+Use the provided development script that handles everything automatically:
+
+```bash
+# Unix/Mac/Linux
+./dev.sh
+
+# Windows
+dev.bat
+```
+
+The script will automatically:
+- Install dependencies if needed
+- Create `.env` file from example
+- Setup the database with migrations
+- Start both frontend and backend servers
+
+### Manual Setup
+
 1. Install dependencies:
 ```bash
 npm install
 ```
 
-2. Setup backend database:
+2. Setup backend environment:
+```bash
+# Copy the example env file
+cp packages/backend/.env.example packages/backend/.env
+# Edit packages/backend/.env and update JWT_SECRET
+```
+
+3. Setup backend database:
 ```bash
 cd packages/backend
 npm run db:generate
 npm run db:migrate
+cd ../..
 ```
 
-3. Start development servers:
+4. Start development servers:
 ```bash
-# From root directory
 npm run dev
 ```
 

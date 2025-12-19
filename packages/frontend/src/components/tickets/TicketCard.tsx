@@ -21,10 +21,11 @@ interface Ticket {
 interface TicketCardProps {
   ticket: Ticket;
   onUpdate: () => void;
+  onClick?: () => void;
   members: Array<{ id: number; username: string; email: string; role: string }>;
 }
 
-export default function TicketCard({ ticket, onUpdate, members }: TicketCardProps) {
+export default function TicketCard({ ticket, onUpdate, onClick, members }: TicketCardProps) {
   const {
     attributes,
     listeners,
@@ -51,15 +52,26 @@ export default function TicketCard({ ticket, onUpdate, members }: TicketCardProp
       ref={setNodeRef}
       style={style}
       {...attributes}
-      {...listeners}
-      className="cursor-move p-4 hover:shadow-md transition-shadow"
+      className="p-4 hover:shadow-md transition-shadow"
     >
       <div className="space-y-2">
-        <h3 className="font-medium">{ticket.title}</h3>
-        {ticket.description && (
-          <p className="text-sm text-muted-foreground line-clamp-2">{ticket.description}</p>
-        )}
-        <div className="flex items-center gap-2">
+        {/* Drag handle at the top */}
+        <div className="flex items-start gap-2">
+          <div
+            {...listeners}
+            className="cursor-move p-1 hover:bg-gray-100 rounded"
+            title="Drag to move"
+          >
+            ⋮⋮
+          </div>
+          <div className="flex-1 cursor-pointer" onClick={onClick}>
+            <h3 className="font-medium">{ticket.title}</h3>
+            {ticket.description && (
+              <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{ticket.description}</p>
+            )}
+          </div>
+        </div>
+        <div className="flex items-center gap-2 ml-8">
           <span className={`text-xs px-2 py-1 rounded ${priorityColors[ticket.priority as keyof typeof priorityColors] || priorityColors.medium}`}>
             {ticket.priority}
           </span>
